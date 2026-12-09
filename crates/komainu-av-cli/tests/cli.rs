@@ -332,7 +332,10 @@ fn update_check_reports_local_only() {
         let (code, stdout, stderr) = run(argv);
         assert!(stderr.is_empty(), "stderr: {stderr}");
         assert_eq!(code, 0);
-        assert!(stdout.contains("version: 0.1.0"), "stdout: {stdout}");
+        assert!(
+            stdout.contains(&format!("version: {}", env!("CARGO_PKG_VERSION"))),
+            "stdout: {stdout}"
+        );
         assert!(stdout.contains("network_calls: 0"), "stdout: {stdout}");
         assert!(
             stdout.contains("auto_updater_active: false"),
@@ -350,7 +353,10 @@ fn update_check_reports_local_only() {
     ] {
         let (code, stdout, _) = run(argv);
         assert_eq!(code, 0);
-        assert!(stdout.contains("\"version\":\"0.1.0\""), "stdout: {stdout}");
+        assert!(
+            stdout.contains(&format!("\"version\":\"{}\"", env!("CARGO_PKG_VERSION"))),
+            "stdout: {stdout}"
+        );
         assert!(stdout.contains("\"network_calls\":0"), "stdout: {stdout}");
     }
 

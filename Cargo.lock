@@ -1955,7 +1955,7 @@ checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 
 [[package]]
 name = "komainu-av-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "komainu-av-core",
  "komainu-av-digest",
@@ -1969,7 +1969,7 @@ dependencies = [
 
 [[package]]
 name = "komainu-av-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -1979,7 +1979,7 @@ dependencies = [
 
 [[package]]
 name = "komainu-av-digest"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -1989,7 +1989,7 @@ dependencies = [
 
 [[package]]
 name = "komainu-av-ml"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "blake2",
  "bytemuck",
@@ -2008,7 +2008,7 @@ dependencies = [
 
 [[package]]
 name = "komainu-av-proto"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "komainu-av-core",
  "serde",
@@ -2019,7 +2019,7 @@ dependencies = [
 
 [[package]]
 name = "komainu-av-scanner"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "komainu-av-core",
  "komainu-av-digest",
@@ -2035,7 +2035,7 @@ dependencies = [
 
 [[package]]
 name = "komainu-av-store"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "komainu-av-core",
  "komainu-av-digest",
@@ -2048,7 +2048,7 @@ dependencies = [
 
 [[package]]
 name = "komainu-av-ui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "eframe",
@@ -2062,7 +2062,7 @@ dependencies = [
 
 [[package]]
 name = "komainu-avd"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "komainu-av-core",
  "komainu-av-proto",

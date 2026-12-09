@@ -41,12 +41,24 @@ NAME="komainu-av-$VERSION-$REV-$TARGET"
 OUT="$REPO/dist/$NAME"
 
 cd "$REPO"
+# rustc vypaluje do binárky panic lokace závislostí (~/.cargo/registry)
+# a stdlib (~/.rustup/toolchains) i při strip = "symbols". Veřejný release
+# nesmí nést cestu k domovu stavitele, takže se mapují na neutrální prefixy.
+CARGO_HOME=${CARGO_HOME:-$HOME/.cargo}
+RUSTUP_HOME=${RUSTUP_HOME:-$HOME/.rustup}
+RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$REPO=/build --remap-path-prefix=$CARGO_HOME=/cargo --remap-path-prefix=$RUSTUP_HOME=/rustup"
+export RUSTFLAGS
 cargo build --release --locked --target "$TARGET" -p komainu-avd -p komainu-av-scanner -p komainu-av-cli
 
 rm -rf "$OUT"
 mkdir -p "$OUT/bin" "$OUT/systemd" "$OUT/packaging" "$OUT/services/komainu-av-sync" "$OUT/docs"
 for b in komainu-avd komainu-av-scanner komainu-av; do
     install -m 0755 "target/$TARGET/release/$b" "$OUT/bin/$b"
+    # Gate: osobní cesta v binárce je osobní identifikátor ve veřejném releasu.
+    if grep -aq -- "$HOME" "$OUT/bin/$b"; then
+        echo "build-release.sh: $b nese cestu stavitele ($HOME) — selhal remap prefixů" >&2
+        exit 1
+    fi
 done
 cp systemd/komainu-avd.service systemd/komainu-av-scanner.service \
    systemd/komainu-av-index-build.service systemd/komainu-av-index-build.timer "$OUT/systemd/"
