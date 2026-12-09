@@ -1,0 +1,14 @@
+[package]
+name = "komainu-av-digest"
+description = "Pure-Rust ssdeep: strict digest parsing, streaming hashing and fuzzy_compare"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+sha2 = "0.10"

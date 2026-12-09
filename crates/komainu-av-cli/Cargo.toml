@@ -1,0 +1,24 @@
+[package]
+name = "komainu-av-cli"
+description = "Server CLI `komainu-av`: on-demand scan with text and JSON output"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+komainu-av-core = { workspace = true }
+komainu-av-digest = { workspace = true }
+komainu-av-ml = { workspace = true }
+komainu-av-proto = { workspace = true }
+komainu-av-store = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+
+[[bin]]
+name = "komainu-av"
+path = "src/main.rs"
+
+[dev-dependencies]
+komainu-av-digest = { workspace = true }
+komainu-av-store = { workspace = true }

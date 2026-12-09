@@ -1,0 +1,15 @@
+[package]
+name = "komainu-avd"
+description = "Privileged daemon: fanotify exec gate, policy, cache, audit, IPC"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+komainu-av-core = { workspace = true }
+komainu-av-proto = { workspace = true }
+komainu-av-store = { workspace = true }
+libc = "0.2"
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }

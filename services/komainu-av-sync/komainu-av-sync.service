@@ -1,0 +1,13 @@
+[Unit]
+Description=Komainu AV Sync - aktualizace Reference Store a ML modelu přes HTTPS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/komainu-av/sync.env
+ExecStart=/usr/bin/python3 /opt/komainu-av-sync/komainu-av-sync.py --config /etc/komainu-av/sync.json
+Nice=10
+MemoryMax=512M
+PrivateTmp=yes
+NoNewPrivileges=yes

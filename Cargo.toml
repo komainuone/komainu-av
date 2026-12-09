@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/komainu-av-core",
+    "crates/komainu-av-proto",
+    "crates/komainu-av-digest",
+    "crates/komainu-av-ml",
+    "crates/komainu-av-store",
+    "crates/komainu-av-scanner",
+    "crates/komainu-avd",
+    "crates/komainu-av-cli",
+    "crates/komainu-av-ui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+komainu-av-core = { path = "crates/komainu-av-core" }
+komainu-av-digest = { path = "crates/komainu-av-digest" }
+komainu-av-store = { path = "crates/komainu-av-store" }
+komainu-av-ml = { path = "crates/komainu-av-ml" }
+komainu-av-proto = { path = "crates/komainu-av-proto" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+blake2 = "0.10"
+flate2 = { version = "1", default-features = false, features = ["zlib"] }
+libz-sys = { version = "1", features = ["static"] }
+thiserror = "2"
+toml = "0.8"
+rusqlite = { version = "0.32", features = ["bundled"] }
+komainu-avd = { path = "crates/komainu-avd" }
+
+[profile.release]
+lto = "thin"
+strip = "symbols"

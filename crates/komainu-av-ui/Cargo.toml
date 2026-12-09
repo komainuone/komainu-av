@@ -1,0 +1,17 @@
+[package]
+name = "komainu-av-ui"
+description = "Minimalist eframe/egui desktop UI (built in Phase 4)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+eframe = "0.37.0"
+rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
+# GTK-free StatusNotifierItem backend: native on KDE Plasma, no libappindicator.
+tray-icon = { version = "0.26.1", default-features = false, features = ["ksni"] }
+tiny-skia = "0.11"
+komainu-av-cli = { version = "0.1.0", path = "../komainu-av-cli" }
+komainu-av-core = { version = "0.1.0", path = "../komainu-av-core" }
+komainu-av-proto = { version = "0.1.0", path = "../komainu-av-proto" }

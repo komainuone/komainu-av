@@ -1,0 +1,70 @@
+# komainu-av-scanner — unprivileged scanner worker (Komainu AV Phase 2)
+#
+# Receives file descriptors from komainu-avd over the socket in
+# /run/komainu-av-scanner (scanner.socket_path in komainu-av.toml) via SCM_RIGHTS, hashes and classifies the snapshot content, answers with
+# structured evidence only (spec §4). No network, no privileged syscalls,
+# read-only access to the reference store.
+
+[Unit]
+Description=Komainu AV scanner worker
+Documentation=file:/usr/share/doc/komainu-av/architecture.md
+Before=komainu-avd.service
+# The worker cannot start without a reference store; the first komainu-av-sync
+# run creates it. Until then the daemon reports the worker as unavailable
+# (degraded state with a reason code, never PROTECTED).
+ConditionPathExists=/var/lib/komainu-av/references/references.db
+
+[Service]
+Type=simple
+User=komainu-av-scanner
+Group=komainu-av-scanner
+SupplementaryGroups=komainu-av
+ExecStart=/usr/local/bin/komainu-av-scanner --config /etc/komainu-av/komainu-av.toml --require-peer-uid 0
+Restart=always
+RestartSec=1
+
+# Only the daemon (root) may submit scan jobs (--require-peer-uid 0). The
+# socket lives in the worker's own runtime directory, writable only for
+# komainu-av-scanner; the store and models are readable through the group
+# komainu-av (packaging/tmpfiles.d/komainu-av.conf).
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+# Group-writable socket (0770, komainu-av-scanner:komainu-av-scanner) inside the
+# 0750 runtime directory so komainu-avd can connect via
+# SupplementaryGroups=komainu-av-scanner without needing CAP_DAC_OVERRIDE.
+# Peer UID 0 is still enforced via SO_PEERCRED (--require-peer-uid 0).
+UMask=0007
+RuntimeDirectory=komainu-av-scanner
+RuntimeDirectoryMode=0750
+# Resource ceiling for one worker (spec §4: memory limit). The worker maps
+# the index base references.idx (≈ 1.5 GB on the full DB) and keeps only
+# the store changes since its epoch on the heap (≈ 20 MB). cgroup v2 counts
+# the mapped file pages (page cache) against this ceiling: below the file
+# size lookups keep re-reading pages from disk. Measured sizes:
+# docs/detection-model.md, section 4a.
+MemoryMax=2G
+# Landlock note: where the target kernel provides Landlock, restrict the
+# worker to read-only access on the reference store directory and the
+# socket directory; planned with the kernel matrix in Phase 2 hardening.
+
+[Install]
+WantedBy=multi-user.target

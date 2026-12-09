@@ -1,0 +1,23 @@
+[package]
+name = "komainu-av-ml"
+description = "ssdeep-only retrieval: inverted 7-gram index, k-NN neighbours, family aggregation"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+komainu-av-core = { workspace = true }
+komainu-av-digest = { workspace = true }
+komainu-av-store = { workspace = true }
+blake2 = { workspace = true }
+flate2 = { workspace = true }
+libz-sys = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+ed25519-dalek = "3"
+memmap2 = "0.9"
+bytemuck = "1"
+
+[dev-dependencies]

@@ -1,0 +1,12 @@
+{
+  "base_url": "https://service.komainu.one",
+  "api_key_env": "KOMAINU_API_KEY",
+  "komainu_av_bin": "/usr/local/bin/komainu-av",
+  "store_path": "/var/lib/komainu-av/references/references.db",
+  "models_dir": "/var/lib/komainu-av/models",
+  "trust_store": "/etc/komainu-av/keys/trust-store.json",
+  "state_file": "/var/lib/komainu-av/sync-state.json",
+  "allow_unsigned_model": false,
+  "restart_scanner_on_model_update": true,
+  "scanner_service": "komainu-av-scanner.service"
+}

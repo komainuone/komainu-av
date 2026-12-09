@@ -1,0 +1,110 @@
+{
+  "created_utc": "2026-12-07T12:36:10+00:00",
+  "feature_boundary": "strictly_ssdeep_only",
+  "feature_schema": "ssdeep-ng2-8-hash218-v2",
+  "forbidden_features_checked": [
+    "sha256_dedup",
+    "file_size_bytes",
+    "path",
+    "filename",
+    "elf_headers",
+    "timestamps"
+  ],
+  "kind": "model_policy_bundle",
+  "layers": {
+    "layer_b_reranker": {
+      "base_features": 38,
+      "best_iteration": 314,
+      "calibrated_range_note": "Platt is shallow: cal_prob lies in about 0.16-0.62, so the 0.8 high-confidence threshold is structurally unreachable for Layer B; attribution uses layer_b_attribution (tau_b) instead.",
+      "clean_features": 22,
+      "features": 60,
+      "leaf_values_include_shrinkage": true,
+      "n_trees": 314,
+      "platt_a": 0.06866988787315115,
+      "platt_b": -0.6302929073493747,
+      "raw_length_columns_zeroed": [
+        4,
+        5,
+        7,
+        8
+      ],
+      "type": "lightgbm_gbdt_dump_platt"
+    },
+    "layer_c_direct": {
+      "flags": {
+        "include_blocksize": true,
+        "include_length_features": true,
+        "include_second_channel": true
+      },
+      "hash_dim": 262144,
+      "intercept": -0.8888400169801984,
+      "n_docs_idf": 61238,
+      "ngram_range": [
+        2,
+        8
+      ],
+      "platt_a": 0.19147415243784904,
+      "platt_b": 0.9112987555637788,
+      "type": "hashed_ngram_logreg_platt"
+    },
+    "store_meta": {
+      "feature_schema": "store-evidence-v4",
+      "format": "KAVS v1",
+      "library": "lightgbm 4.7.0",
+      "n_trees": 2500,
+      "path": "komainu_av_store.bin",
+      "platt_a": 0.5853352574282641,
+      "platt_b": 0.32185740932415263,
+      "sha256": "sha256:8f75f0f3713743a71e0622e83cd7c2e6c80f2840cbcea110457e7e354b0605b5",
+      "type": "store_evidence_gbdt_platt"
+    },
+    "store_veto": {
+      "alpha": 1.0,
+      "feature_schema": "store-evidence-v4",
+      "format": "KAVV v1",
+      "model_id": "q-dm-store-70-b1",
+      "path": "komainu_av_veto.bin",
+      "sha256": "sha256:36611607833b9873ca07996a610e20a0263c5e47b3eb4c4d2a1e9560868e62d3",
+      "status": "audit-only shadow model (research 70)",
+      "threshold_logit": 1.74924707627768,
+      "type": "quantum_density_matrix_veto"
+    }
+  },
+  "model_digest": "sha256:dcbdcbe4791eb530ae8ec029686f000ceb8cf5f93420e34b3ecb69a180996d0a",
+  "model_id": "sylence-phase7-unified-b-v1",
+  "payload": {
+    "bytes_compressed": 5214606,
+    "bytes_uncompressed": 13951820,
+    "compression": "zlib-9",
+    "format": "SYLM v2",
+    "path": "sylence_model_payload.bin",
+    "sha256": "sha256:dcbdcbe4791eb530ae8ec029686f000ceb8cf5f93420e34b3ecb69a180996d0a"
+  },
+  "policy": {
+    "audit_only": true,
+    "calibrated": true,
+    "default_mode": "audit_only",
+    "enforce_allowed": false,
+    "enforce_requirements": [
+      "signature.status == signed",
+      "policy.calibrated == true",
+      "thresholds approved by owner"
+    ],
+    "thresholds": {
+      "calibrated_high_conf": 0.8,
+      "calibrated_review": 0.5,
+      "layer_b_attribution": 0.35,
+      "retro_clear_margin": 0.1,
+      "retro_min_rise": 0.05,
+      "retro_store_conf": 0.84,
+      "store_high_conf": 0.9036214540661022
+    }
+  },
+  "schema_version": 2,
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": null,
+    "status": "unsigned_dev",
+    "value": null
+  }
+}

@@ -1,0 +1,107 @@
+KOMAINU AV — SOURCE-AVAILABLE END USER LICENSE AGREEMENT
+
+Copyright (c) 2026 INVEXTA Group, s.r.o., IČO 02128951, DIČ CZ02128951.
+All rights reserved. Product: Komainu AV (komainu.one).
+
+──────────────────────────────────────────────────────────────────────────────
+1. WHAT IS LICENSED
+──────────────────────────────────────────────────────────────────────────────
+"Software" means the source code and binary works of Komainu AV in this
+repository and in release packages, including the daemon, scanner, CLI and UI.
+"Data package" means the bundled ML model and reference store (digests,
+weights, index structures) distributed with a release.
+"Updates" means newer versions of the Data package or the Software distributed
+through the paid channel (feed).
+
+2. GRANT OF LICENSE (FREE OF CHARGE)
+──────────────────────────────────────────────────────────────────────────────
+The owner grants a non-exclusive, non-transferable, worldwide, royalty-free
+license to:
+  a) read and study the source code,
+  b) compile the Software for your own use,
+  c) install and run the Software and the Data package on devices you own or
+     administer, including commercial internal operation,
+  d) use the Data package solely together with the Software.
+
+This license is "source-available". It is not open source as defined by the
+OSI/FSF: the source code is visible, but the rights are limited as set out
+below.
+
+3. RESTRICTIONS
+──────────────────────────────────────────────────────────────────────────────
+Without the owner's prior written consent you may not:
+  a) redistribute, publish, mirror, sell, rent or sublicense the Software or
+     the Data package, whether free of charge or for a fee,
+  b) offer the Software or the Data package to third parties as a service
+     (SaaS, hosted scanning, API),
+  c) extract, decompile or otherwise obtain model weights, reference digests
+     or other parts of the Data package for use in another product, in
+     particular to train another detection system,
+  d) remove or alter copyright, license and security notices,
+  e) use the Software to circumvent licensing or authentication mechanisms of
+     the paid Updates.
+
+Private copies for your own backup and operation are permitted.
+
+4. UPDATES ARE PAID
+──────────────────────────────────────────────────────────────────────────────
+The Data package bundled in a release is a snapshot as of the release day. The
+license to it is perpetual and free of charge. You are not entitled to its
+updates.
+
+Updates to the Data package and new models are distributed exclusively through
+the paid channel and require a valid API key / subscription. The owner may
+change, limit or discontinue the paid channel; this does not affect the license
+to an already installed snapshot.
+
+5. SECURITY NOTICE — WHAT THE SOFTWARE DOES NOT DO
+──────────────────────────────────────────────────────────────────────────────
+The Software is a detection tool based exclusively on ssdeep fuzzy hashing and
+retrieval over a reference store. It is expressly acknowledged that:
+  a) the default mode is audit-only: the Software records but does not block,
+  b) blocking execution requires enforce mode and a cryptographically signed,
+     calibrated model; an unsigned model cannot block,
+  c) the Software will not catch malware that has no relative in the reference
+     store (new, unrelated families), and does not guarantee detection of all
+     threats,
+  d) the Software does not replace backups, system updates or other layers of
+     protection.
+
+6. PERSONAL DATA
+──────────────────────────────────────────────────────────────────────────────
+The Software computes hashed file digests locally. Audit records may contain
+file paths and inode identities. The operator is responsible for GDPR
+compliance when processing such records. The paid channel requires an API key;
+data is transferred to the owner's server only during sync.
+
+7. WARRANTY AND LIABILITY
+──────────────────────────────────────────────────────────────────────────────
+THE SOFTWARE AND THE DATA PACKAGE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. THE
+OWNER DOES NOT WARRANT THAT THE SOFTWARE WILL DETECT EVERY THREAT OR THAT IT
+WILL OPERATE UNINTERRUPTED.
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE OWNER SHALL NOT BE LIABLE FOR ANY
+INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF DATA,
+LOSS OF PROFIT OR BUSINESS INTERRUPTION, ARISING FROM THE USE OF THE SOFTWARE
+OR THE INABILITY TO USE IT. TOTAL LIABILITY IS LIMITED TO THE AMOUNT YOU PAID
+FOR THE SOFTWARE IN THE PRECEDING 12 MONTHS (CZK 0 FOR THE FREE LICENSE).
+
+8. TERMINATION
+──────────────────────────────────────────────────────────────────────────────
+The license terminates automatically upon breach of any condition. After
+termination you must stop using the Software and destroy your copies.
+Sections 3, 5, 6, 7 and 9 survive.
+
+9. GENERAL
+──────────────────────────────────────────────────────────────────────────────
+This agreement is governed by the laws of the Czech Republic. Disputes shall be
+resolved by the competent court at the owner's registered seat (Uherský Brod,
+Czech Republic). If any provision is held invalid, the remaining provisions
+remain in effect. This is the entire agreement regarding the license.
+
+Contact: support@invexta.cz
+INVEXTA Group, s.r.o., Františka Janáčka 2693, 688 01 Uherský Brod,
+Czech Republic. IČO 02128951, DIČ CZ02128951.
+Web: https://komainu.one

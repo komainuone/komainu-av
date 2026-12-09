@@ -1,0 +1,37 @@
+# Komainu AV — konfigurace pro serverový pilot (/etc/komainu-av/komainu-av.toml).
+# Neznámá pole se odmítají, cesty musí být absolutní (docs/server-pilot.md).
+
+[protection]
+# Pilot běží jen v auditu: nic neblokuje, jen zapisuje události.
+# Nepodepsaný vývojový model je navíc vždy audit-only.
+mode = "audit"
+profile = "balanced"
+
+[daemon]
+ipc_socket = "/run/komainu-av/komainu-avd.sock"
+# Velké binárky (např. Node ~120 MiB na starších CPU bez SHA-NI) potřebují při
+# prvním studeném skenu přes 500 ms; po zakešování se odbaví pod 1 ms.
+request_timeout_ms = 3000
+max_message_bytes = 1048576
+cache_max_entries = 4096
+worker_retry_ms = 2000
+
+[scanner]
+# Vlastní běhový adresář scanneru (RuntimeDirectory=komainu-av-scanner): scanner
+# do něj smí zapisovat, daemon (root) se k socketu jen připojuje.
+socket_path = "/run/komainu-av-scanner/scanner.sock"
+deadline_ms = 1500
+max_snapshot_bytes = 268435456
+
+[ml]
+max_candidates = 200
+max_neighbors = 20
+
+[storage]
+database = "/var/lib/komainu-av/komainu-av.db"
+events_log = "/var/lib/komainu-av/events.jsonl"
+models_dir = "/var/lib/komainu-av/models"
+references_dir = "/var/lib/komainu-av/references"
+quarantine_dir = "/var/lib/komainu-av/quarantine"
+
+# [retro] chybí záměrně: platí výchozí zpětné přeskenování (30 dní, docs/detection-model.md).

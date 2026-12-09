@@ -1,0 +1,67 @@
+# komainu-avd — privileged pre-execution daemon (Komainu AV Phase 2)
+#
+# Requires CAP_SYS_ADMIN for the fanotify permission group. The daemon
+# links no parsing or ML code (spec §4): file content is analysed only by
+# komainu-av-scanner.service, which receives descriptors via SCM_RIGHTS.
+#
+# The unit runs in its own mount namespace (ProtectSystem=, PrivateTmp=).
+# The daemon therefore marks whole filesystems (FAN_MARK_FILESYSTEM, one
+# per superblock from /proc/self/mountinfo): such a mark sees executions
+# from every mount in every namespace, a mount mark would only see the
+# daemon's private copy. A filesystem is marked through a path that is
+# reachable inside the namespace, which is why /home is read-only here
+# rather than hidden (ProtectHome=yes would cover a separate /home
+# filesystem and leave it unmarked). `komainu-av doctor` lists the marks.
+
+[Unit]
+Description=Komainu AV pre-execution protection daemon
+Documentation=file:/usr/share/doc/komainu-av/architecture.md
+Requires=komainu-av-scanner.service
+After=komainu-av-scanner.service
+After=local-fs.target
+
+[Service]
+Type=simple
+# Group membership for connecting to /run/komainu-av-scanner/scanner.sock
+# without granting CAP_DAC_OVERRIDE to the privileged daemon.
+SupplementaryGroups=komainu-av-scanner
+ExecStart=/usr/local/bin/komainu-avd --config /etc/komainu-av/komainu-av.toml
+Restart=on-failure
+RestartSec=2
+
+# Hardening: the daemon needs CAP_SYS_ADMIN for fanotify but nothing else.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+# fanotify_init/fanotify_mark belong to @privileged, not @system-service
+# (systemd 257): without this line seccomp answers EPERM and the daemon
+# cannot arm (found on the first production host, 8. 12. 2026).
+SystemCallFilter=fanotify_init fanotify_mark
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=CAP_SYS_ADMIN
+AmbientCapabilities=CAP_SYS_ADMIN
+ReadWritePaths=/var/lib/komainu-av
+# IPC socket for `komainu-av status/doctor/events` (root only).
+RuntimeDirectory=komainu-av
+RuntimeDirectoryMode=0750
+# Seccomp note: the filter above covers the syscall surface; tighten to an
+# allow-list of read/write/poll/fanotify calls after tracing in the target
+# kernel matrix (tests/kernel_matrix, spec §11).
+
+[Install]
+WantedBy=multi-user.target

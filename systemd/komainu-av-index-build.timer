@@ -1,0 +1,14 @@
+# Nightly rebuild of the index base (komainu-av-index-build.service). Between
+# rebuilds the workers layer the store changes over the last base, so a
+# missed night only grows the in-memory delta.
+
+[Unit]
+Description=Nightly Komainu AV index base rebuild
+
+[Timer]
+OnCalendar=*-*-* 03:30
+RandomizedDelaySec=30m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

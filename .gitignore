@@ -1,0 +1,18 @@
+/target/
+**/*.rs.bk
+*.swp
+*.swo
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+training/.venv/
+training/data/
+training/tools/*/target/
+
+# Balíčky serverového pilotu (packaging/build-release.sh)
+/dist/

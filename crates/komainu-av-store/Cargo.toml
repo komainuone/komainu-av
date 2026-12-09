@@ -1,0 +1,15 @@
+[package]
+name = "komainu-av-store"
+description = "SQLite reference store: manifests, epochs, read-only snapshots, revocation"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+komainu-av-core = { workspace = true }
+komainu-av-digest = { workspace = true }
+rusqlite = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }

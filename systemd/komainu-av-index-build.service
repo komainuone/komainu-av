@@ -1,0 +1,49 @@
+# komainu-av-index-build — rebuilds the memory-mapped index base
+#
+# Writes references.idx next to the reference store (storage.references_dir
+# in /etc/komainu-av/komainu-av.toml) from the current store epoch: a temporary
+# file, fsync, atomic rename. Scanner workers map the base read-only and
+# keep only the changes since its epoch in memory; they pick up the new
+# base with the next store epoch (docs/detection-model.md, "Lokální store
+# a index"). Runs outside the sandboxed worker because it writes the file.
+
+[Unit]
+Description=Komainu AV index base rebuild
+Documentation=file:/usr/share/doc/komainu-av/detection-model.md
+ConditionPathExists=/var/lib/komainu-av/references/references.db
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/komainu-av index build
+# Background job: never compete with scans.
+Nice=10
+IOSchedulingClass=idle
+CPUSchedulingPolicy=batch
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/komainu-av/references
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service @chown
+SystemCallErrorNumber=EPERM
+# fchown of the new base to the store owner and group.
+CapabilityBoundingSet=CAP_CHOWN
+UMask=0027
+# Peak of one build over the full DB (≈ 380 thousand references): 1.7 GB
+# RSS (docs/detection-model.md, section 4a); the ceiling leaves headroom.
+MemoryMax=2500M

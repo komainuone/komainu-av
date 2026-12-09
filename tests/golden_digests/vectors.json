@@ -1,0 +1,272 @@
+{
+  "generator": {
+    "tool": "ssdeep",
+    "version": "2.14.1",
+    "library": "libfuzzy (static)",
+    "algorithm": "fuzzy_compare"
+  },
+  "note": "Digests and compare scores produced by the official ssdeep 2.14.1 release tarball; see README.md for the regeneration procedure.",
+  "inputs": [
+    {
+      "name": "empty.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "digest": "3::"
+    },
+    {
+      "name": "family_append_64k.bin",
+      "size": 66048,
+      "sha256": "ea2b6a9f61daf09029463e6467292f4457c047eb54389dba691bf8a4c76076e6",
+      "digest": "1536:zzyPTO6LG1YVOklShzbJBl6SHo6AxjLuLd:zaTRTOkgzbBpHBAVu5"
+    },
+    {
+      "name": "family_base_64k.bin",
+      "size": 65536,
+      "sha256": "2b09750d7169c97ac131e659aee2736de8cfcb61192b4d4fb1436fdb135d6064",
+      "digest": "1536:zzyPTO6LG1YVOklShzbJBl6SHo6AxjLuLr:zaTRTOkgzbBpHBAVu/"
+    },
+    {
+      "name": "family_edit1_64k.bin",
+      "size": 65536,
+      "sha256": "3a3280ece07ef1b90ce0c6532ceeeb5aca2f0c07fc378916a9532232acaa6650",
+      "digest": "1536:ouyPTO6LG1YVOklShzbJBl6SHo6AxjLuLr:ohTRTOkgzbBpHBAVu/"
+    },
+    {
+      "name": "family_edit2_64k.bin",
+      "size": 65536,
+      "sha256": "8a31e3a749ea9147dad6e801b911f5b35728436a695e60fda870e9e33d4a4db1",
+      "digest": "1536:zzyPTO6LG1YVOklhhzbJBl6SHo6AxjLuLr:zaTRTOkxzbBpHBAVu/"
+    },
+    {
+      "name": "family_other_64k.bin",
+      "size": 65536,
+      "sha256": "74acda19d3687e2be77cea16c8c63a4880f1826326e114c29c8e034aa18b7602",
+      "digest": "1536:7Ti0HsvCX4zIYUgMjioCgRt3bzfJcNJKVPmVz:33s30YUjjioCghKoU"
+    },
+    {
+      "name": "family_trunc_64k.bin",
+      "size": 60000,
+      "sha256": "f388894494d0d357b7b18a6a40f2510253a70b3063c5d8b7346a56128d7e0665",
+      "digest": "768:zz9Rijum5SELzO662RZ+D1MxvtbirkMIoUlPvp9WuIhzB5J2szlhDYSRRFWiDAro:zzyPTO6LG1YVOklShzbJBl6SHo6AxjLS"
+    },
+    {
+      "name": "one_byte.bin",
+      "size": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "digest": "3::"
+    },
+    {
+      "name": "rand_17m.bin",
+      "size": 17825792,
+      "sha256": "5d568730fd28e4f1f0e1137645c543d7b8e2d423aeaf9813c874eaf45f13afe1",
+      "digest": "393216:T0TGMlUSsFC5MYh0I3LoBh+zHF11YcNJQDTcSNw9s:QT31sFCuG0I7Mh0HLOCJZSwq"
+    },
+    {
+      "name": "rand_1k.bin",
+      "size": 1024,
+      "sha256": "25a9c434a0b9aebbaf039b83f595a95f8ecb4e1d4faa32f32f100c1df37d8bbc",
+      "digest": "24:GF5Bga310YkAtnnq4kf+/oE3QCt4crqiScJBRoO0:GT31xksq4CUN3vqiS8l0"
+    },
+    {
+      "name": "rand_1m.bin",
+      "size": 1048576,
+      "sha256": "69b6c1440de8b98b613790c67ae0218a8e2b0260b6f3046fb72e745f4ba41c6d",
+      "digest": "24576:jY4mx1U6v8bnBI0BGMOLAEJwXLBau9R9aebYz2Ixxqc40z+3iISyp4BJdqdtd3D:j9M8bn2MOEEO7BaqbbAl32S443Mdtdz"
+    },
+    {
+      "name": "rand_200.bin",
+      "size": 200,
+      "sha256": "5d6fc6b1c9d4fb5047d29d81e765b261054bf3f4b8152f705b40482b45713310",
+      "digest": "6:jZRr6+mrXU63fH362nFfjdULj4OnxeyUcS:jTr6VrEIfHPFfjqLrMNZ"
+    },
+    {
+      "name": "rand_256k.bin",
+      "size": 262144,
+      "sha256": "07188fa5dc81a55607dfcd31575ccbebea9b79faa5bb40589f47036a37c68e84",
+      "digest": "6144:PzUkQQ+sryRMtxHU4+G7CBnDnvHW6XNi7q7ZKjN5DnzgWk0tKH:bU/swgx04+f0cEW70sW1tKH"
+    },
+    {
+      "name": "rand_4k.bin",
+      "size": 4096,
+      "sha256": "6236032f065397e74d2718471a70968fed2cc3f3b10d92c1eed5b745e2014b98",
+      "digest": "96:MDK3crRRkJ2KlVj2uor54w0rwNv7vd0Y2ZfG/MXcePIg90sXt1hPP:MWDXrj29r5/0sNvzd0YMcew8v91RP"
+    },
+    {
+      "name": "rand_64k.bin",
+      "size": 65536,
+      "sha256": "072360d65fbb903f76a336fa475c995647ea7c5254a7fe0bca6446c8f452e4c6",
+      "digest": "1536:Dh04+CvxqjxAQQRDggQEs4ZjpXEKCZNvizowDk0UFnVqPe/+CV1olu:DhRBq1AQQRDgghPQtwI0OVeed"
+    },
+    {
+      "name": "rand_8m.bin",
+      "size": 8388608,
+      "sha256": "551676cfc462f3d1ea2434b499f463e4fda856c3a4ec470a5ca0e3a1554c8d93",
+      "digest": "196608:nXWGtaNAzLHOWcXCazm7DWF297n8slP+FAZ8VUFrHT:XTlRcXI/WF29Ys0dsrz"
+    },
+    {
+      "name": "run_aaa.bin",
+      "size": 4096,
+      "sha256": "6896d9ea3f73a4434f5832bc65714e7d066f177373f36f34dc8a6f735daa41b1",
+      "digest": "3:Wttkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkw:Yu"
+    },
+    {
+      "name": "run_mixed.bin",
+      "size": 6136,
+      "sha256": "fe5ec3a18d325309598cce490e117c7170c2f1357751b4a75ee49a7b14b79dde",
+      "digest": "3:WttkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkQ:YkntLntLntLntLntLntLntLnt3"
+    },
+    {
+      "name": "seven_bytes.bin",
+      "size": 7,
+      "sha256": "57355ac3303c148f11aef7cb179456b9232cde33a818dfda2c2fcb9325749a6b",
+      "digest": "3:4:4"
+    },
+    {
+      "name": "text_10k.bin",
+      "size": 10240,
+      "sha256": "719f79a822ee8ae0a442bad87ec28380f661091be7cd7da99ae501cb4edbab66",
+      "digest": "192:tXbjtsn8cO5sn6qO1XUg1qJx10Mkc+xiKwj+6N1xPcM3NCo1ycH+v1nQ3N1mBKDA:tXUJ5/3aYQOnFqEbbDM"
+    },
+    {
+      "name": "text_90k.bin",
+      "size": 92160,
+      "sha256": "df04a9f3dd33a5e3da5b93fc723cd7fcc87f5a4cab64d0e14a7c14d1f4624749",
+      "digest": "768:DdziAw3XxZN0/f1UUXE4zi/LzgDGmIZLsQIqLg3zoxQNscx3FkH6Cp8xWOU4FiAj:QrMzfGnpyWyd19j"
+    }
+  ],
+  "compare_pairs": [
+    {
+      "a": "family_base_64k.bin",
+      "b": "family_base_64k.bin",
+      "digest_a": "1536:zzyPTO6LG1YVOklShzbJBl6SHo6AxjLuLr:zaTRTOkgzbBpHBAVu/",
+      "digest_b": "1536:zzyPTO6LG1YVOklShzbJBl6SHo6AxjLuLr:zaTRTOkgzbBpHBAVu/",
+      "score": 100
+    },
+    {
+      "a": "family_base_64k.bin",
+      "b": "family_edit1_64k.bin",
+      "digest_a": "1536:zzyPTO6LG1YVOklShzbJBl6SHo6AxjLuLr:zaTRTOkgzbBpHBAVu/",
+      "digest_b": "1536:ouyPTO6LG1YVOklShzbJBl6SHo6AxjLuLr:ohTRTOkgzbBpHBAVu/",
+      "score": 96
+    },
+    {
+      "a": "family_base_64k.bin",
+      "b": "family_edit2_64k.bin",
+      "digest_a": "1536:zzyPTO6LG1YVOklShzbJBl6SHo6AxjLuLr:zaTRTOkgzbBpHBAVu/",
+      "digest_b": "1536:zzyPTO6LG1YVOklhhzbJBl6SHo6AxjLuLr:zaTRTOkxzbBpHBAVu/",
+      "score": 99
+    },
+    {
+      "a": "family_base_64k.bin",
+      "b": "family_append_64k.bin",
+      "digest_a": "1536:zzyPTO6LG1YVOklShzbJBl6SHo6AxjLuLr:zaTRTOkgzbBpHBAVu/",
+      "digest_b": "1536:zzyPTO6LG1YVOklShzbJBl6SHo6AxjLuLd:zaTRTOkgzbBpHBAVu5",
+      "score": 99
+    },
+    {
+      "a": "family_base_64k.bin",
+      "b": "family_trunc_64k.bin",
+      "digest_a": "1536:zzyPTO6LG1YVOklShzbJBl6SHo6AxjLuLr:zaTRTOkgzbBpHBAVu/",
+      "digest_b": "768:zz9Rijum5SELzO662RZ+D1MxvtbirkMIoUlPvp9WuIhzB5J2szlhDYSRRFWiDAro:zzyPTO6LG1YVOklShzbJBl6SHo6AxjLS",
+      "score": 96
+    },
+    {
+      "a": "family_base_64k.bin",
+      "b": "family_other_64k.bin",
+      "digest_a": "1536:zzyPTO6LG1YVOklShzbJBl6SHo6AxjLuLr:zaTRTOkgzbBpHBAVu/",
+      "digest_b": "1536:7Ti0HsvCX4zIYUgMjioCgRt3bzfJcNJKVPmVz:33s30YUjjioCghKoU",
+      "score": 0
+    },
+    {
+      "a": "family_edit1_64k.bin",
+      "b": "family_edit2_64k.bin",
+      "digest_a": "1536:ouyPTO6LG1YVOklShzbJBl6SHo6AxjLuLr:ohTRTOkgzbBpHBAVu/",
+      "digest_b": "1536:zzyPTO6LG1YVOklhhzbJBl6SHo6AxjLuLr:zaTRTOkxzbBpHBAVu/",
+      "score": 93
+    },
+    {
+      "a": "family_append_64k.bin",
+      "b": "family_trunc_64k.bin",
+      "digest_a": "1536:zzyPTO6LG1YVOklShzbJBl6SHo6AxjLuLd:zaTRTOkgzbBpHBAVu5",
+      "digest_b": "768:zz9Rijum5SELzO662RZ+D1MxvtbirkMIoUlPvp9WuIhzB5J2szlhDYSRRFWiDAro:zzyPTO6LG1YVOklShzbJBl6SHo6AxjLS",
+      "score": 96
+    },
+    {
+      "a": "rand_1k.bin",
+      "b": "rand_1k.bin",
+      "digest_a": "24:GF5Bga310YkAtnnq4kf+/oE3QCt4crqiScJBRoO0:GT31xksq4CUN3vqiS8l0",
+      "digest_b": "24:GF5Bga310YkAtnnq4kf+/oE3QCt4crqiScJBRoO0:GT31xksq4CUN3vqiS8l0",
+      "score": 100
+    },
+    {
+      "a": "rand_1k.bin",
+      "b": "rand_4k.bin",
+      "digest_a": "24:GF5Bga310YkAtnnq4kf+/oE3QCt4crqiScJBRoO0:GT31xksq4CUN3vqiS8l0",
+      "digest_b": "96:MDK3crRRkJ2KlVj2uor54w0rwNv7vd0Y2ZfG/MXcePIg90sXt1hPP:MWDXrj29r5/0sNvzd0YMcew8v91RP",
+      "score": 0
+    },
+    {
+      "a": "rand_4k.bin",
+      "b": "rand_64k.bin",
+      "digest_a": "96:MDK3crRRkJ2KlVj2uor54w0rwNv7vd0Y2ZfG/MXcePIg90sXt1hPP:MWDXrj29r5/0sNvzd0YMcew8v91RP",
+      "digest_b": "1536:Dh04+CvxqjxAQQRDggQEs4ZjpXEKCZNvizowDk0UFnVqPe/+CV1olu:DhRBq1AQQRDgghPQtwI0OVeed",
+      "score": 0
+    },
+    {
+      "a": "rand_1m.bin",
+      "b": "rand_17m.bin",
+      "digest_a": "24576:jY4mx1U6v8bnBI0BGMOLAEJwXLBau9R9aebYz2Ixxqc40z+3iISyp4BJdqdtd3D:j9M8bn2MOEEO7BaqbbAl32S443Mdtdz",
+      "digest_b": "393216:T0TGMlUSsFC5MYh0I3LoBh+zHF11YcNJQDTcSNw9s:QT31sFCuG0I7Mh0HLOCJZSwq",
+      "score": 0
+    },
+    {
+      "a": "text_10k.bin",
+      "b": "text_90k.bin",
+      "digest_a": "192:tXbjtsn8cO5sn6qO1XUg1qJx10Mkc+xiKwj+6N1xPcM3NCo1ycH+v1nQ3N1mBKDA:tXUJ5/3aYQOnFqEbbDM",
+      "digest_b": "768:DdziAw3XxZN0/f1UUXE4zi/LzgDGmIZLsQIqLg3zoxQNscx3FkH6Cp8xWOU4FiAj:QrMzfGnpyWyd19j",
+      "score": 0
+    },
+    {
+      "a": "run_aaa.bin",
+      "b": "run_mixed.bin",
+      "digest_a": "3:Wttkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkw:Yu",
+      "digest_b": "3:WttkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkQ:YkntLntLntLntLntLntLntLnt3",
+      "score": 0
+    },
+    {
+      "a": "empty.bin",
+      "b": "empty.bin",
+      "digest_a": "3::",
+      "digest_b": "3::",
+      "score": 100
+    },
+    {
+      "a": "empty.bin",
+      "b": "one_byte.bin",
+      "digest_a": "3::",
+      "digest_b": "3::",
+      "score": 100
+    },
+    {
+      "a": "seven_bytes.bin",
+      "b": "one_byte.bin",
+      "digest_a": "3:4:4",
+      "digest_b": "3::",
+      "score": 0
+    },
+    {
+      "a": "rand_200.bin",
+      "b": "rand_1k.bin",
+      "digest_a": "6:jZRr6+mrXU63fH362nFfjdULj4OnxeyUcS:jTr6VrEIfHPFfjqLrMNZ",
+      "digest_b": "24:GF5Bga310YkAtnnq4kf+/oE3QCt4crqiScJBRoO0:GT31xksq4CUN3vqiS8l0",
+      "score": 0
+    },
+    {
+      "a": "rand_256k.bin",
+      "b": "rand_256k.bin",
+      "digest_a": "6144:PzUkQQ+sryRMtxHU4+G7CBnDnvHW6XNi7q7ZKjN5DnzgWk0tKH:bU/swgx04+f0cEW70sW1tKH",
+      "digest_b": "6144:PzUkQQ+sryRMtxHU4+G7CBnDnvHW6XNi7q7ZKjN5DnzgWk0tKH:bU/swgx04+f0cEW70sW1tKH",
+      "score": 100
+    }
+  ]
+}

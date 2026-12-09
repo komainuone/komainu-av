@@ -1,0 +1,15 @@
+[package]
+name = "komainu-av-proto"
+description = "Komainu AV versioned IPC and JSON wire schemas with semantic validation"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+komainu-av-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"

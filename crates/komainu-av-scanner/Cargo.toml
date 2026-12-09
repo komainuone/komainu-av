@@ -1,0 +1,22 @@
+[package]
+name = "komainu-av-scanner"
+description = "Unprivileged scanner worker: fd snapshot, ssdeep and ML over SCM_RIGHTS"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+komainu-av-core = { workspace = true }
+komainu-av-proto = { workspace = true }
+komainu-av-digest = { workspace = true }
+komainu-av-ml = { workspace = true }
+komainu-av-store = { workspace = true }
+libc = "0.2"
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+# Integration tests drive the real scanner binary together with the
+# production daemon-side worker client and gate (spec §11).
+komainu-avd = { workspace = true }
